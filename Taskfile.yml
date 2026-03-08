@@ -1,0 +1,27 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Install npm dependencies
+    cmds:
+      - npm install
+
+  dev:
+    desc: Start Slidev dev server and open in browser
+    cmds:
+      - npm run dev
+
+  build:
+    desc: Build slides as static web app
+    cmds:
+      - npm run build
+
+  export:
+    desc: Export slides to PDF
+    cmds:
+      - npm run export
+
+  export-pptx:
+    desc: Export slides to PowerPoint
+    cmds:
+      - npx slidev export --format pptx
