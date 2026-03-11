@@ -24,7 +24,7 @@ Section break. ~5 minutes of content ahead covering the theory and history.
 layout: statement
 ---
 
-Intentionally instrument the code, as you write it, and as you write it, run it
+Intentionally instrument the code, as you write (or configure) it, then run it
 and observe it's behavior.
 
 <!--
@@ -34,6 +34,11 @@ practice.
 If you're service is deployed, and the platform automatically instruments it and
 makes some alerts/SLO's then you have a small measure of observability, but
 you're not doing observability(period).
+
+I'm not discouraging auto instrumentation when you have nothing. It's certainly
+a great starting point for when you have nothing, and it's easy to accomplish.
+But you cannot stay there. You have to move forward, you have to do
+observability as a practice.
 
 But when you intentionally instrument, as you write the code, and you observe
 that instrumented code, you are doing 'observability' and that can be replicated
@@ -71,35 +76,6 @@ easily detect the unknown-unknowns and prevent the known-knowns.
 -->
 
 ---
-layout: fact
----
-
-# Observability 2.0
-
-<div class="text-xl">
-<v-switch>
-  <template #0><strong>1.0</strong>: Three siloed pillars — metrics, logs, traces. Engineers as correlators, guessing across dashboards.</template>
-  <template #1><span class="line-through decoration-red-500 decoration-2 opacity-50"><strong>1.0</strong>: Three siloed pillars — metrics, logs, traces. Engineers as correlators, guessing across dashboards.</span></template>
-</v-switch>
-</div>
-
-<div v-after class="mt-6 text-xl">
-<strong>2.0</strong>: One source of truth — arbitrarily wide structured events. Derive (and/or embed)metrics and logs dynamically; explore <em>unknown-unknowns</em>.
-</div>
-
-<!--
-Bad architectural pattern.
-Eye's on glass.
-
-The "2.0" gets circled on click for emphasis. The shift: in 1.0, the engineer IS
-the correlator — manually matching a Datadog spike to a CloudWatch log to a
-Jaeger trace. In 2.0, every event is wide enough to answer any question. This is
-critical for AI agents whose state is inherently non-deterministic.
-
-Business analytics paradigms got this portion right.
--->
-
----
 layout: default
 ---
 
@@ -131,82 +107,3 @@ Emphasize: define the spans BEFORE the logic. A feature isn't "done" when tests
 pass — it's done when the trace accurately narrates the request lifecycle. This
 is design-first thinking for the observable era.
 -->
-
-
-
-
-
-
-
-
-
-
-
-
----
-layout: image-right
-image: https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80
-hide: true
----
-
-# The Iceberg of Failure
-
-**Monitoring** shows you what's above the waterline:
-- "The service is down"
-- "Error rate spiked"
-- "Latency is high"
-
-**Observability** dives below:
-- *Why* did the error happen?
-- *Which* users are affected?
-- *What* was the exact request state?
-
-```mermaid {theme: 'dark', scale: 0.7}
-graph TD
-  A["🔺 Monitoring — Known Failures<br/>(metrics, dashboards, alerts)"]
-  B["🔻 Observability — Unknown Unknowns<br/>(high-cardinality events, traces, exploration)"]
-  A --> B
-```
-
-<!--
-Use the iceberg metaphor to separate monitoring from observability. Monitoring is reactive — alerting on what you expected to break. Observability is exploratory — asking questions you couldn't have anticipated. That distinction is everything.
--->
-
----
-layout: two-cols
-hide: true
----
-
-# TDD vs. ODD
-
-<v-clicks>
-
-| Step | TDD | ODD |
-|------|-----|-----|
-| First artifact | ❌ Failing test | 📐 Target trace structure |
-| Success = | Test passes | Trace tells the right story |
-| Environment | Mocked / controlled | Production-representative |
-| Primary value | Functional correctness | Behavioral transparency |
-
-</v-clicks>
-
-::right::
-
-<div class="mt-8 pl-4 border-l-2 border-yellow-400">
-
-### Key Insight
-
-TDD asks: *"Does it work?"*
-
-ODD asks: *"Do I understand how it works?"*
-
-<div v-click class="mt-4 opacity-80 text-sm">
-Both matter. ODD doesn't replace TDD —<br/>it answers the questions TDD can't.
-</div>
-
-</div>
-
-<!--
-Engineers know TDD — use it as the anchor. The table reveals row by row. The key insight: TDD is about correctness in controlled environments. ODD is about understanding in chaotic ones. AI-generated code especially needs this — LLMs don't know your prod environment.
--->
-

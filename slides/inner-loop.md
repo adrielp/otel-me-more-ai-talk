@@ -290,6 +290,54 @@ application code — full lifecycle observability.
 -->
 
 ---
+layout: two-cols
+---
+
+# Semantic Conventions: HTTP Spans
+
+HTTP is HTTP — regardless of language or framework:
+
+```yaml
+# Python · Go · Java · Node — same attributes
+span: "GET"
+  http.request.method:      GET
+  http.response.status_code: 200
+  url.full: https://api.example.com/users
+  server.address:           api.example.com
+  server.port:              443
+  network.protocol.version: 1.1
+```
+
+::right::
+
+<div class="pl-4 mt-8">
+
+**One schema. Every stack.**
+
+<v-clicks>
+
+- Django makes a call? → same span shape
+- Spring Boot calls an API? → same span shape
+- Express.js fetches data? → same span shape
+
+</v-clicks>
+
+<div v-click class="mt-4 text-sm opacity-70">
+Your dashboards, alerts, and queries work<br/>across every language in your org.
+</div>
+
+</div>
+
+<!--
+This is why semantic conventions matter. An HTTP call is an HTTP call regardless
+of whether it came from Python, Go, Java, or TypeScript. The spec defines exactly
+which attributes to set — http.request.method, http.response.status_code,
+url.full, server.address — so every team's telemetry looks the same.
+
+You write one dashboard, one alert. It works for every service.
+-->
+
+---
 layout: image
 image: /img/ai-observing-ai.png
 ---
